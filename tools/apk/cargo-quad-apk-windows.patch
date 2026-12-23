@@ -1,0 +1,11 @@
+--- a/src/ops/build.rs
++++ b/src/ops/build.rs
+@@ -105,7 +105,7 @@ fn build_apks(
+             .join("build-tools")
+             .join(&config.build_tools_version);
+         let aapt_path = build_tools_path.join("aapt2");
+-        let d8_path = build_tools_path.join("d8");
++        let d8_path = build_tools_path.join(if cfg!(windows) { "d8.bat" } else { "d8" });
+         let zipalign_path = build_tools_path.join("zipalign");
+ 
+         // Create unaligned APK which includes resources and assets

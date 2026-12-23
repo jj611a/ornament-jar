@@ -1,0 +1,67 @@
+[package]
+name = "ornament-jar"
+version = "0.3.0"
+edition = "2024"
+description = "Drop ornaments into a jar; equal ones merge."
+
+[lib]
+name = "ornament_jar"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ornament-jar"
+path = "src/main.rs"
+# cargo-quad-apk injects an Android entry point written for the 2021
+# edition into this target; the library stays on 2024.
+edition = "2021"
+
+[dependencies]
+rapier2d = "0.36"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+fastrand = "2"
+macroquad = { version = "0.4", default-features = false, features = ["audio"] }
+ar-reshaper = "1.5"
+unicode-bidi = "0.3"
+
+[features]
+# Ads are off. `cargo run --release --features ads` turns on the ad stub:
+# the consent question, the rewarded continue and the interstitial.
+ads = []
+
+[dev-dependencies]
+ttf-parser = "0.25"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+# ---- Android (cargo-quad-apk) ----------------------------------------------
+[package.metadata.android]
+android_version = 34
+target_sdk_version = 34
+min_sdk_version = 26
+label = "Ornament Jar"
+# 64-bit ARM covers almost every current phone; add the others for store builds:
+# "armv7-linux-androideabi", "i686-linux-android", "x86_64-linux-android"
+build_targets = ["aarch64-linux-android"]
+fullscreen = true
+# Launcher icons drawn from the game's own art (examples/store_assets.rs).
+res = "android/res"
+icon = "@mipmap/ic_launcher"
+version_code = 3
+version_name = "0.3.0-beta.1"
+
+[package.metadata.android.activity_attributes]
+"android:exported" = "true"
+"android:screenOrientation" = "userPortrait"
+
+# Haptics on big merges use the Vibrator service. VIBRATE is a normal
+# permission: granted at install, no runtime prompt.
+[[package.metadata.android.permission]]
+name = "android.permission.VIBRATE"

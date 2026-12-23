@@ -1,0 +1,79 @@
+# Ornament theme table. Swap this file to re-theme the game; no code changes.
+#
+# radius  = fraction of the jar width
+# points  = score awarded when an ornament of this level is CREATED by a merge
+# color   = main colour of the ornament's art
+# art     = its pattern: bauble, bell, striped, dotted, zigzag, candy, faceted,
+#           globe or star (see src/art.rs). Levels must differ by pattern,
+#           not colour alone.
+#
+# Levels must be listed in order, starting at 0.
+
+# Two ornaments of the top level that merge both disappear and award this:
+top_merge_bonus = 1000
+
+# Spawn odds for the "drop" queue, by level (weights, need not sum to 100).
+spawn_weights = [38, 30, 20, 12]
+
+[[ornament]]
+name = "Red bauble"
+radius = 0.050
+points = 0
+color = "#e23b3b"
+art = "bauble"
+
+[[ornament]]
+name = "Gold bell"
+radius = 0.064
+points = 20
+color = "#f6c453"
+art = "bell"
+
+[[ornament]]
+name = "Blue bauble"
+radius = 0.080
+points = 60
+color = "#4a8fe7"
+art = "striped"
+
+[[ornament]]
+name = "Silver bauble"
+radius = 0.100
+points = 120
+color = "#c9d1d9"
+art = "dotted"
+
+[[ornament]]
+name = "Green bauble"
+radius = 0.122
+points = 200
+color = "#3fae5a"
+art = "zigzag"
+
+[[ornament]]
+name = "Candy orb"
+radius = 0.146
+points = 300
+color = "#f28ab2"
+art = "candy"
+
+[[ornament]]
+name = "Plum glass"
+radius = 0.172
+points = 420
+color = "#8e5bd6"
+art = "faceted"
+
+[[ornament]]
+name = "Snow globe"
+radius = 0.200
+points = 560
+color = "#bfe6f2"
+art = "globe"
+
+[[ornament]]
+name = "Golden star"
+radius = 0.235
+points = 720
+color = "#ffd23f"
+art = "star"
